@@ -1,0 +1,124 @@
+
+===========================================================================
+report_checks -unconstrained
+===========================================================================
+======================= nom_tt_025C_1v80 Corner ===================================
+
+Startpoint: reset (input port clocked by clk)
+Endpoint: _58_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock network delay (propagated)
+                                  2.000000    2.000000 v input external delay
+     1    0.003186    0.009529    0.005341    2.005341 v reset (in)
+                                                         reset (net)
+                      0.009529    0.000000    2.005341 v input1/A (sky130_fd_sc_hd__buf_2)
+    10    0.053720    0.128240    0.206026    2.211367 v input1/X (sky130_fd_sc_hd__buf_2)
+                                                         net1 (net)
+                      0.128414    0.003596    2.214963 v _48_/A (sky130_fd_sc_hd__inv_2)
+     1    0.003759    0.042454    0.076450    2.291413 ^ _48_/Y (sky130_fd_sc_hd__inv_2)
+                                                         _13_ (net)
+                      0.042454    0.000082    2.291495 ^ _58_/SET_B (sky130_fd_sc_hd__dfstp_2)
+                                              2.291495   data arrival time
+
+                                 10.000000   10.000000   clock clk (rise edge)
+                                  0.000000   10.000000   clock source latency
+     1    0.012883    0.063999    0.041281   10.041281 ^ clk (in)
+                                                         clk (net)
+                      0.064002    0.000000   10.041281 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.018174    0.040303    0.124037   10.165318 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.040305    0.000389   10.165707 ^ clkbuf_1_0__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     5    0.015649    0.038144    0.113525   10.279232 ^ clkbuf_1_0__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_1_0__leaf_clk (net)
+                      0.038150    0.000338   10.279571 ^ _58_/CLK (sky130_fd_sc_hd__dfstp_2)
+                                 -0.250000   10.029571   clock uncertainty
+                                  0.000000   10.029571   clock reconvergence pessimism
+                                  0.134593   10.164164   library recovery time
+                                             10.164164   data required time
+---------------------------------------------------------------------------------------------
+                                             10.164164   data required time
+                                             -2.291495   data arrival time
+---------------------------------------------------------------------------------------------
+                                              7.872668   slack (MET)
+
+
+Startpoint: _58_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: A_green (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout         Cap        Slew       Delay        Time   Description
+---------------------------------------------------------------------------------------------
+                                  0.000000    0.000000   clock clk (rise edge)
+                                  0.000000    0.000000   clock source latency
+     1    0.012883    0.063999    0.045626    0.045626 ^ clk (in)
+                                                         clk (net)
+                      0.064002    0.000000    0.045626 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     2    0.018174    0.040303    0.137094    0.182720 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_0_clk (net)
+                      0.040305    0.000429    0.183149 ^ clkbuf_1_0__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     5    0.015649    0.038144    0.125476    0.308625 ^ clkbuf_1_0__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                                         clknet_1_0__leaf_clk (net)
+                      0.038150    0.000373    0.308998 ^ _58_/CLK (sky130_fd_sc_hd__dfstp_2)
+     4    0.016067    0.089205    0.582634    0.891632 ^ _58_/Q (sky130_fd_sc_hd__dfstp_2)
+                                                         net2 (net)
+                      0.089306    0.000575    0.892207 ^ output2/A (sky130_fd_sc_hd__clkdlybuf4s25_1)
+     1    0.035383    0.357229    0.505971    1.398178 ^ output2/X (sky130_fd_sc_hd__clkdlybuf4s25_1)
+                                                         A_green (net)
+                      0.357229    0.001281    1.399459 ^ A_green (out)
+                                              1.399459   data arrival time
+
+                                 10.000000   10.000000   clock clk (rise edge)
+                                  0.000000   10.000000   clock network delay (propagated)
+                                 -0.250000    9.750000   clock uncertainty
+                                  0.000000    9.750000   clock reconvergence pessimism
+                                 -2.000000    7.750000   output external delay
+                                              7.750000   data required time
+---------------------------------------------------------------------------------------------
+                                              7.750000   data required time
+                                             -1.399459   data arrival time
+---------------------------------------------------------------------------------------------
+                                              6.350541   slack (MET)
+
+
+
+
+===========================================================================
+report_checks --slack_max -0.01
+============================================================================
+======================= nom_tt_025C_1v80 Corner ===================================
+
+No paths found.
+
+
+===========================================================================
+ report_check_types -max_slew -max_cap -max_fanout -violators
+============================================================================
+======================= nom_tt_025C_1v80 Corner ===================================
+
+
+
+===========================================================================
+report_parasitic_annotation -report_unannotated
+============================================================================
+Found 1 unannotated drivers.
+ clkload0/X
+Found 0 partially unannotated drivers.
+
+===========================================================================
+max slew violation count 0
+Writing metric design__max_slew_violation__count__corner:nom_tt_025C_1v80: 0
+max fanout violation count 0
+Writing metric design__max_fanout_violation__count__corner:nom_tt_025C_1v80: 0
+max cap violation count 0
+Writing metric design__max_cap_violation__count__corner:nom_tt_025C_1v80: 0
+============================================================================
+
+===========================================================================
+check_setup -verbose -unconstrained_endpoints -multiple_clock -no_clock -no_input_delay -loops -generated_clocks
+===========================================================================
